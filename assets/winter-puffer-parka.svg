@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Aspen Down Puffer Parka">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#ebe3d5"/>
+    </radialGradient>
+    <linearGradient id="forest" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c4a3e"/>
+      <stop offset="55%" stop-color="#20382e"/>
+      <stop offset="100%" stop-color="#14261f"/>
+    </linearGradient>
+    <linearGradient id="baffleHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#456b5b" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#20382e" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0d1914" stop-opacity="0.55"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2b261f" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="536" rx="185" ry="18" fill="#b7ad9a" opacity="0.35"/>
+  <g filter="url(#shadow)">
+    <!-- Hood -->
+    <path d="M320 96 Q400 44 480 96 L466 135 L334 135 Z" fill="#182b23" stroke="#101f19" stroke-width="2"/>
+    <!-- Sleeves -->
+    <path d="M276 140 L176 268 L195 436 L246 432 L262 292 L288 228 Z" fill="url(#forest)" stroke="#11201a" stroke-width="2"/>
+    <path d="M524 140 L624 268 L605 436 L554 432 L538 292 L512 228 Z" fill="url(#forest)" stroke="#11201a" stroke-width="2"/>
+    <!-- Main Parka Torso -->
+    <path d="M282 132 L340 118 L460 118 L518 132 L536 512 Q400 526 264 512 Z" fill="url(#forest)" stroke="#11201a" stroke-width="2"/>
+    <!-- Horizontal Down Baffles -->
+    <g stroke="#11201a" stroke-width="2" fill="url(#baffleHighlight)">
+      <path d="M278 192 Q400 202 522 192 L525 256 Q400 266 275 256 Z"/>
+      <path d="M275 256 Q400 266 525 256 L528 320 Q400 330 272 320 Z"/>
+      <path d="M272 320 Q400 330 528 320 L531 386 Q400 396 269 386 Z"/>
+      <path d="M269 386 Q400 396 531 386 L534 452 Q400 462 266 452 Z"/>
+    </g>
+    <!-- Storm Placket & Matte Snaps -->
+    <rect x="387" y="122" width="26" height="392" rx="3" fill="#1a2f26" stroke="#101f19" stroke-width="1.5"/>
+    <circle cx="400" cy="156" r="4.5" fill="#7c8782"/>
+    <circle cx="400" cy="232" r="4.5" fill="#7c8782"/>
+    <circle cx="400" cy="308" r="4.5" fill="#7c8782"/>
+    <circle cx="400" cy="384" r="4.5" fill="#7c8782"/>
+    <circle cx="400" cy="460" r="4.5" fill="#7c8782"/>
+    <!-- High Collar -->
+    <path d="M332 104 Q400 120 468 104 L462 146 Q400 158 338 146 Z" fill="#254035" stroke="#101f19" stroke-width="2"/>
+    <!-- Flap Pockets -->
+    <rect x="292" y="346" width="66" height="22" rx="4" fill="#213a30" stroke="#101f19" stroke-width="1.5"/>
+    <rect x="442" y="346" width="66" height="22" rx="4" fill="#213a30" stroke="#101f19" stroke-width="1.5"/>
+  </g>
+</svg>

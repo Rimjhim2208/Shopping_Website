@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Oslo Cashmere Ribbed Turtleneck">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fbf8f2"/>
+      <stop offset="100%" stop-color="#ebe3d5"/>
+    </radialGradient>
+    <linearGradient id="charcoal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#53565b"/>
+      <stop offset="55%" stop-color="#3f4247"/>
+      <stop offset="100%" stop-color="#2c2e32"/>
+    </linearGradient>
+    <pattern id="rib" width="10" height="20" patternUnits="userSpaceOnUse">
+      <line x1="2" y1="0" x2="2" y2="20" stroke="#222428" stroke-width="2" opacity="0.45"/>
+      <line x1="6" y1="0" x2="6" y2="20" stroke="#6c7076" stroke-width="1.2" opacity="0.3"/>
+    </pattern>
+    <filter id="shadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#2b261f" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="526" rx="180" ry="17" fill="#b7ad9a" opacity="0.35"/>
+  <g filter="url(#shadow)">
+    <!-- Sleeves -->
+    <path d="M286 150 L176 292 L202 448 L250 444 L268 298 L296 232 Z" fill="url(#charcoal)" stroke="#232528" stroke-width="2"/>
+    <path d="M514 150 L624 292 L598 448 L550 444 L532 298 L504 232 Z" fill="url(#charcoal)" stroke="#232528" stroke-width="2"/>
+    <!-- Sweater Body -->
+    <path d="M288 148 L348 134 L452 134 L512 148 L502 496 Q400 508 298 496 Z" fill="url(#charcoal)" stroke="#232528" stroke-width="2"/>
+    <path d="M288 148 L348 134 L452 134 L512 148 L502 496 Q400 508 298 496 Z" fill="url(#rib)"/>
+    <!-- Ribbed Hem & Cuffs -->
+    <rect x="298" y="468" width="204" height="32" rx="4" fill="#323539" stroke="#232528" stroke-width="1.5"/>
+    <rect x="198" y="422" width="52" height="26" rx="3" fill="#323539" stroke="#232528" stroke-width="1.5" transform="rotate(-5 198 422)"/>
+    <rect x="550" y="422" width="52" height="26" rx="3" fill="#323539" stroke="#232528" stroke-width="1.5" transform="rotate(5 550 422)"/>
+    <!-- Folded Cashmere Turtleneck Collar -->
+    <path d="M352 72 Q400 80 448 72 L456 138 Q400 154 344 138 Z" fill="#46494e" stroke="#232528" stroke-width="2"/>
+    <path d="M348 104 Q400 116 452 104" fill="none" stroke="#232528" stroke-width="2"/>
+    <path d="M352 72 Q400 80 448 72 L456 138 Q400 154 344 138 Z" fill="url(#rib)"/>
+  </g>
+</svg>

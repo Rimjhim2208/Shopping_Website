@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solstice Wear — Clothing Storefront</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-row">
+      <div>
+        <h1>Solstice Wear</h1>
+        <p class="tagline">Simple Summer &amp; Winter Clothing Storefront</p>
+      </div>
+      <a href="#cartSection" class="cart-link">
+        Cart: <strong id="headerCount">0</strong> items (<strong id="headerTotal">$0.00</strong>)
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Active Offers Overview -->
+    <section class="offers-banner">
+      <h2>Currently Active Offers (Applied Automatically)</h2>
+      <div class="offers-grid">
+        <div class="offer-box">
+          <strong>1. Winter Seasonal Offer</strong>
+          <p>15% OFF every Winter apparel item automatically.</p>
+        </div>
+        <div class="offer-box">
+          <strong>2. Summer Bundle Offer</strong>
+          <p>20% OFF all Summer items when you buy 2 or more Summer units.</p>
+        </div>
+        <div class="offer-box">
+          <strong>3. All-Season Mix Bundle</strong>
+          <p>Extra $15.00 OFF when your cart has both Summer &amp; Winter items.</p>
+        </div>
+        <div class="offer-box">
+          <strong>4. Promo Codes &amp; Free Shipping</strong>
+          <p>Use <code>SAVE10</code> (10% off) or <code>FLAT20</code> ($20 off $150+). Free shipping at $120+.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Storefront Catalog -->
+    <section class="catalog-section">
+      <div class="section-header">
+        <h2>Clothing Catalog</h2>
+        <div class="filter-buttons">
+          <button type="button" class="filter-btn active" onclick="filterProducts('all', this)">All (8)</button>
+          <button type="button" class="filter-btn" onclick="filterProducts('summer', this)">Summer (4)</button>
+          <button type="button" class="filter-btn" onclick="filterProducts('winter', this)">Winter (4)</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid">
+        <!-- Products are inserted here by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Shopping Cart & Checkout Summary -->
+    <section id="cartSection" class="cart-layout">
+      <!-- Left: Cart Items & Promo/Shipping Controls -->
+      <div class="card">
+        <div class="section-header">
+          <h2>Shopping Cart</h2>
+          <button type="button" class="btn-small btn-danger" onclick="clearCart()">Clear Cart</button>
+        </div>
+
+        <div id="cartItems">
+          <p class="empty-msg">Your cart is empty. Select a size and quantity above to add items.</p>
+        </div>
+
+        <!-- Live Offer Status Indicators -->
+        <div class="sub-box">
+          <h3>Live Offer Status</h3>
+          <ul id="offerStatusList" class="offer-status-list">
+            <li>Add items to see active offers evaluated in real time.</li>
+          </ul>
+        </div>
+
+        <!-- Promo Code & Shipping Selector -->
+        <div class="controls-row">
+          <div class="sub-box">
+            <h3>Promo Code</h3>
+            <div class="promo-row">
+              <input type="text" id="promoInput" placeholder="SAVE10 or FLAT20" />
+              <button type="button" class="btn-dark" onclick="applyPromo()">Apply</button>
+              <button type="button" class="btn-light" onclick="removePromo()">Remove</button>
+            </div>
+            <p id="promoMessage" class="promo-msg"></p>
+          </div>
+
+          <div class="sub-box">
+            <h3>Shipping Method</h3>
+            <label class="radio-label">
+              <input type="radio" name="shipping" value="standard" checked onchange="updateCart()" />
+              Standard Shipping ($10.00 — Free on $120+ net order)
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="shipping" value="express" onchange="updateCart()" />
+              Express Shipping ($20.00)
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Checkout Summary & Customer Form -->
+      <div class="card">
+        <h2>Checkout Summary</h2>
+        <p class="small-note">Every factor affecting your final payable amount:</p>
+
+        <table class="summary-table">
+          <tbody>
+            <tr>
+              <td>Original Price Subtotal</td>
+              <td id="sumOriginal">$0.00</td>
+            </tr>
+            <tr class="discount-row">
+              <td>Winter Seasonal Discount (15% off Winter)</td>
+              <td id="sumWinterDisc">-$0.00</td>
+            </tr>
+            <tr class="discount-row">
+              <td>Summer Bundle Discount (20% off 2+ Summer)</td>
+              <td id="sumSummerDisc">-$0.00</td>
+            </tr>
+            <tr class="discount-row">
+              <td>All-Season Mix Bundle (Summer + Winter)</td>
+              <td id="sumMixDisc">-$0.00</td>
+            </tr>
+            <tr class="discount-row">
+              <td>Promo Code Discount (<span id="sumPromoLabel">None</span>)</td>
+              <td id="sumPromoDisc">-$0.00</td>
+            </tr>
+            <tr class="subtotal-row">
+              <td><strong>Discounted Merchandise Subtotal</strong></td>
+              <td><strong id="sumNetSubtotal">$0.00</strong></td>
+            </tr>
+            <tr>
+              <td>Shipping Fee (<span id="sumShipLabel">Standard</span>)</td>
+              <td id="sumShipping">$0.00</td>
+            </tr>
+            <tr>
+              <td>Estimated Sales Tax (8%)</td>
+              <td id="sumTax">$0.00</td>
+            </tr>
+            <tr class="savings-row">
+              <td>Total Savings</td>
+              <td id="sumSavings">$0.00</td>
+            </tr>
+            <tr class="final-row">
+              <td>Final Payable Amount</td>
+              <td id="sumFinal">$0.00</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <hr class="divider" />
+
+        <!-- Simple Customer Checkout Form -->
+        <h3>Customer Details &amp; Invoice</h3>
+        <form id="checkoutForm" onsubmit="generateInvoice(event)">
+          <div class="form-group">
+            <label for="custName">Full Name *</label>
+            <input type="text" id="custName" required placeholder="e.g. Alex Johnson" />
+          </div>
+          <div class="form-group">
+            <label for="custEmail">Email Address *</label>
+            <input type="email" id="custEmail" required placeholder="e.g. alex@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="custAddress">Shipping Address *</label>
+            <input type="text" id="custAddress" required placeholder="e.g. 123 Main Street, New York, NY" />
+          </div>
+          <div class="form-group">
+            <label for="custPayment">Payment Method</label>
+            <select id="custPayment">
+              <option value="Credit / Debit Card">Credit / Debit Card</option>
+              <option value="UPI / Bank Transfer">UPI / Bank Transfer</option>
+              <option value="Cash on Delivery">Cash on Delivery</option>
+            </select>
+          </div>
+          <button type="submit" id="checkoutBtn" class="btn-primary full-width" disabled>
+            Complete Order &amp; Generate Invoice
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Generated Invoice Section (Hidden until checkout) -->
+    <section id="invoiceSection" class="invoice-section hidden">
+      <div class="invoice-actions no-print">
+        <span><strong>Order Confirmed!</strong> Your invoice is ready below.</span>
+        <div>
+          <button type="button" class="btn-dark" onclick="window.print()">Print / Save PDF</button>
+          <button type="button" class="btn-light" onclick="startNewOrder()">Start New Order</button>
+        </div>
+      </div>
+
+      <div id="invoiceContent" class="invoice-paper">
+        <!-- Invoice HTML is generated here by JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
